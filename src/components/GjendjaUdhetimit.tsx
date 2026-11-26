@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Njoftimet from "./Njoftimet";
 
 type Kerkesa = {
   id: string;
@@ -164,6 +165,7 @@ export default function GjendjaUdhetimit({
       <Link href="/">Kthehu te udhetimet</Link>
 
       <h1>RideShare</h1>
+<Njoftimet />
 
       {gjendja && (
         <p>{gjendja.emri} - {gjendja.roli}</p>
@@ -264,3 +266,4 @@ export default function GjendjaUdhetimit({
     </main>
   );
 }
+
