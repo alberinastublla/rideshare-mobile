@@ -3,3 +3,8 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Local copies of the driver panel
+/src/app/panel/page.tsx.backup*
+/src/app/panel/page.tsx.bak
+/src/app/panel/page.tsx.fixbackup

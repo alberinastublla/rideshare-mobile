@@ -1,5 +1,6 @@
 ﻿import { sql } from "@/lib/db";
 import { profiliIm } from "@/lib/lejet";
+import { pranoKerkesenEPrones, validoIdKerkese } from "../../../../../lib/kerkesat";
 
 export const dynamic = "force-dynamic";
 
@@ -101,20 +102,14 @@ export async function POST(request: Request, { params }: Context) {
     }
 
     if (body.veprimi === "prano" && p.roli === "shofer") {
-      const kerkesaId = String(body.kerkesaId ?? "");
+      const kerkesaId = validoIdKerkese(body.kerkesaId);
 
-      if (!/^\d+$/.test(kerkesaId)) {
+      if (kerkesaId === null) {
         return pergjigje({ error: "ID e pavlefshme" }, 400);
       }
 
-      const rows = await sql`
-        SELECT prano_kerkesen(k.id, ${p.id}) AS sukses
-        FROM kerkesat k
-        WHERE k.id = ${kerkesaId}::bigint
-          AND k.udhetimi_id = ${id}
-      `;
-
-      if (!rows[0]?.sukses) {
+      const udhetimiId = await pranoKerkesenEPrones(kerkesaId, p.id, id);
+      if (udhetimiId === null) {
         return pergjigje({
           error: "Pranimi nuk lejohet ose eshte kryer me pare"
         }, 409);

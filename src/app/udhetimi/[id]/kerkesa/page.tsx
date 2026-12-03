@@ -1,4 +1,5 @@
-﻿import Vendndodhja from "./Vendndodhja";
+import Vendndodhja from "./Vendndodhja";
+import { dergoKerkesen } from "./actions";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { gjejUdhetimin } from "@/lib/udhetimet";
@@ -34,6 +35,10 @@ export default async function Kerkesa({
           <p>Kërkesa për {udhetim.nisja} nuk është dërguar te shoferi.</p>
           <p>Ruajtjen dhe konfirmimin real do t'i shtojmë më vonë.</p>
           <Vendndodhja />
+          <form action={dergoKerkesen}>
+            <input type="hidden" name="udhetimi_id" value={id} />
+            <button type="submit">Dërgo kërkesën</button>
+          </form>
         </>
       ) : (
         <h1>Nuk ka vende të lira.</h1>
