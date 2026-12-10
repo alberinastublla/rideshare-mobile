@@ -43,3 +43,26 @@ ID-ja e shoferit merret nga sesioni dhe nuk besohet nga formulari.
 ## Ndihma nga AI
 Perdora ChatGPT per udhezime teknike, kontrollin e kodit dhe dokumentimin e testeve.
 Rezultatet u verifikuan ne aplikacion dhe ne databazen Neon.
+
+## Ritestimi i sinkronizimit më 10 dhjetor 2026
+
+Faqja `/udhetimi/[id]/sinkronizim` rilexon gjendjen çdo 5 sekonda
+përmes `/api/udhetimet/[id]/gjendja`. API-ja përdor sesionin për të
+zgjedhur cilat kërkesa duken në secilën pamje. Pas rilidhjes niset një
+lexim i menjëhershëm. Skedarët kryesorë janë
+`src/components/GjendjaUdhetimit.tsx`, `src/lib/kerkesat.ts` dhe
+`schema-java09-java10.sql`.
+
+1. Për udhëtimin e parë fiktiv të provës, me një vend në fillim, dy
+   udhëtarë dërguan nga një kërkesë. API-ja ktheu 200 për kërkesat fillestare
+   dhe 409 për përsëritjet. Në Chrome, shoferi pa emrin e udhëtarit
+   fiktiv, ndërsa udhëtari pa statusin në pritje.
+2. Dy pranime për të njëjtin vend u nisën paralelisht si shoferi pronar.
+   Vetëm njëri dha 200. Pamja e shoferit kaloi nga një vend në zero pa
+   rifreskim manual. Në Neon u ruajt një kërkesë e pranuar dhe një në pritje.
+3. Udhëtari u vendos offline para pranimit. Ndërfaqja mbajti numrin e
+   fundit dhe bllokoi veprimet e rrjetit. Pas rilidhjes, vlera kaloi në
+   zero dhe u shfaq statusi i tij i ruajtur.
+
+Provat përdorën kontekste Chrome me sesione fiktive të ndara. Prova me
+rast të zgjedhur nga kolegu mbetet për demonstrim. [Rezultati i provës](evidence/java-13/neon-retest.json)

@@ -24,7 +24,7 @@
     ],
     "paths": {
       "@/*": [
-        "./aplikacioni/src/*"
+        "./src/*"
       ]
     }
   },

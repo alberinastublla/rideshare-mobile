@@ -36,6 +36,7 @@ export default async function Detajet({
           Kërko vend
         </Link>
       ) : <button className="action" disabled>Nuk ka vende të lira</button>}
+      <p><Link href={`/udhetimi/${encodeURIComponent(id)}/sinkronizim`}>Shiko gjendjen e kërkesës</Link></p>
     </main>
   );
 }

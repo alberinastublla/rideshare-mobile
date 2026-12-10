@@ -98,7 +98,7 @@ export default function GjendjaUdhetimit({
       void lexo();
     }
 
-    void lexo();
+    const leximiFillestar = setTimeout(lexo, 0);
 
     const timer = setInterval(lexo, 5000);
 
@@ -107,6 +107,7 @@ export default function GjendjaUdhetimit({
 
     return () => {
       aktiv.current = false;
+      clearTimeout(leximiFillestar);
       clearInterval(timer);
       leximi.current?.abort();
       leximi.current = null;

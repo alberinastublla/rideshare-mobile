@@ -6,7 +6,7 @@ export function KartaUdhetimi({ udhetim }: { udhetim: Udhetim }) {
     <article className="trip-card">
       <h2>{udhetim.nisja} – {udhetim.destinacioni}</h2>
       <p>Ora: {udhetim.ora} · Vende të lira: {udhetim.vende}</p>
-      <Link className="action" href={`/udhetimi/${udhetim.id}`}>
+      <Link className="action" href={`/udhetimi/${encodeURIComponent(udhetim.id)}`} prefetch={false}>
         Shiko detajet
       </Link>
     </article>

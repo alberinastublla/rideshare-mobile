@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   if (!id) return NextResponse.json({ error: "Duhet te kyçesh." }, { status: 401 });
 
   const udhetimiId = new URL(request.url).searchParams.get("udhetimiId");
-  if (!udhetimiId || !/^\d+$/.test(udhetimiId)) {
+  if (!udhetimiId?.trim()) {
     return NextResponse.json({ error: "ID e pavlefshme." }, { status: 400 });
   }
 
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Te dhena te pavlefshme." }, { status: 400 });
   }
 
-  if (typeof udhetimiId !== "string" || !/^\d+$/.test(udhetimiId)) {
+  if (typeof udhetimiId !== "string" || !udhetimiId.trim()) {
     return NextResponse.json({ error: "ID e pavlefshme." }, { status: 400 });
   }
 
@@ -54,5 +54,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ preferuar: true });
   } catch {
     return NextResponse.json({ error: "Ruajtja deshtoi." }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: Request) {
+  const id = await perdoruesi();
+  if (!id) return NextResponse.json({ error: "Duhet te kyçesh." }, { status: 401 });
+
+  const udhetimiId = new URL(request.url).searchParams.get("udhetimiId");
+  if (!udhetimiId?.trim()) {
+    return NextResponse.json({ error: "ID e pavlefshme." }, { status: 400 });
+  }
+
+  try {
+    await sql`
+      DELETE FROM preferuarat
+      WHERE perdoruesi_id = ${id} AND udhetimi_id = ${udhetimiId}
+    `;
+    return NextResponse.json({ preferuar: false });
+  } catch {
+    return NextResponse.json({ error: "Heqja deshtoi." }, { status: 500 });
   }
 }

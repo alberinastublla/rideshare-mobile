@@ -1,6 +1,22 @@
 import "server-only";
 import { sql } from "./db";
 
+export async function krijoKerkese(udhetimiId: string, udhetariId: string): Promise<boolean> {
+  const rows = await sql`
+    INSERT INTO public.kerkesat (udhetimi_id, udhetari_id, statusi)
+    SELECT u.id, p.github_id, 'ne_pritje'
+    FROM public.udhetimet u
+    JOIN public.profilet p ON p.github_id = ${udhetariId} AND p.roli = 'udhetar'
+    WHERE u.id = ${udhetimiId}
+      AND u.vende > 0
+      AND u.shofer_id IS NOT NULL
+      AND u.shofer_id <> p.github_id
+    ON CONFLICT (udhetimi_id, udhetari_id) DO NOTHING
+    RETURNING id
+  `;
+  return rows.length === 1;
+}
+
 export function validoIdKerkese(vlera: unknown): string | null {
   const id = typeof vlera === "number" && Number.isSafeInteger(vlera)
     ? String(vlera)

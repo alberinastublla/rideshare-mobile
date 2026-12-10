@@ -1,29 +1,18 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { profiliIm } from "@/lib/lejet";
-import { sql } from "@/lib/db";
+import { krijoKerkese } from "../../../../lib/kerkesat";
 
 export async function dergoKerkesen(formData: FormData) {
   const profili = await profiliIm();
-  if (!profili || profili.roli !== "udhetar") return;
+  const id = formData.get("udhetimi_id");
+  if (typeof id !== "string" || !id) redirect("/");
 
-  const id = String(formData.get("udhetimi_id") ?? "");
-  if (!/^\d+$/.test(id)) return;
+  if (profili?.roli === "udhetar" && await krijoKerkese(id, profili.id)) {
+    revalidatePath("/panel");
+  }
 
-  const udhetimet = await sql`
-    SELECT id FROM udhetimet
-    WHERE id = ${id} AND vende > 0
-  `;
-
-  if (udhetimet.length === 0) return;
-
-  await sql`
-    INSERT INTO kerkesat (udhetimi_id, udhetari_id, statusi)
-    VALUES (${id}, ${profili.id}, 'ne_pritje')
-    ON CONFLICT (udhetimi_id, udhetari_id) DO NOTHING
-  `;
-
-  revalidatePath(`/udhetimi/${id}/kerkesa`);
-  revalidatePath("/panel");
+  redirect(`/udhetimi/${encodeURIComponent(id)}/sinkronizim`);
 }

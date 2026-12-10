@@ -1,0 +1,389 @@
+{
+  "timestamp": "2026-12-10T18:38:03.049Z",
+  "profiles": [
+    {
+      "id": "674141598897",
+      "name": "Java12-F6-0-7b573044-27eb-497e-8c83-5ed116cf467d",
+      "role": "shofer"
+    },
+    {
+      "id": "740030623599",
+      "name": "Java12-F6-1-7b573044-27eb-497e-8c83-5ed116cf467d",
+      "role": "udhetar"
+    },
+    {
+      "id": "825263197089",
+      "name": "Java12-F6-2-7b573044-27eb-497e-8c83-5ed116cf467d",
+      "role": "udhetar"
+    },
+    {
+      "id": "968636690913",
+      "name": "Java12-F6-3-7b573044-27eb-497e-8c83-5ed116cf467d",
+      "role": "udhetar"
+    },
+    {
+      "id": "1006000742782",
+      "name": "Java12-F6-4-7b573044-27eb-497e-8c83-5ed116cf467d",
+      "role": "shofer"
+    }
+  ],
+  "trips": [
+    "java12-f6-a-7b573044-27eb-497e-8c83-5ed116cf467d",
+    "java12-f6-b-7b573044-27eb-497e-8c83-5ed116cf467d"
+  ],
+  "rounds": [
+    {
+      "trip": "java12-f6-a-7b573044-27eb-497e-8c83-5ed116cf467d",
+      "before": [
+        {
+          "id": "49",
+          "udhetari_id": "740030623599",
+          "statusi": "ne_pritje",
+          "vende": 1,
+          "njoftimet": []
+        },
+        {
+          "id": "51",
+          "udhetari_id": "825263197089",
+          "statusi": "ne_pritje",
+          "vende": 1,
+          "njoftimet": []
+        }
+      ],
+      "order": [
+        "49",
+        "51"
+      ],
+      "gatePid": 911,
+      "overlap": {
+        "at": "2026-12-10T18:38:44.342Z",
+        "pids": [
+          2964,
+          3044
+        ]
+      },
+      "gate": {
+        "ok": true
+      },
+      "results": [
+        {
+          "id": "49",
+          "started": "2026-12-10T18:38:43.656Z",
+          "ended": "2026-12-10T18:38:52.656Z",
+          "durationMs": 9000,
+          "http": 409,
+          "body": {
+            "error": "Pranimi nuk lejohet ose eshte kryer me pare"
+          }
+        },
+        {
+          "id": "51",
+          "started": "2026-12-10T18:38:43.657Z",
+          "ended": "2026-12-10T18:38:52.653Z",
+          "durationMs": 8996,
+          "http": 200,
+          "body": {
+            "sukses": true
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "49",
+          "udhetari_id": "740030623599",
+          "statusi": "ne_pritje",
+          "vende": 0,
+          "njoftimet": []
+        },
+        {
+          "id": "51",
+          "udhetari_id": "825263197089",
+          "statusi": "e_pranuar",
+          "vende": 0,
+          "njoftimet": [
+            "12"
+          ]
+        }
+      ],
+      "reads": [
+        {
+          "http": 200,
+          "role": "shofer",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "49",
+              "statusi": "ne_pritje"
+            },
+            {
+              "id": "51",
+              "statusi": "e_pranuar"
+            }
+          ]
+        },
+        {
+          "http": 200,
+          "role": "udhetar",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "49",
+              "statusi": "ne_pritje"
+            }
+          ]
+        },
+        {
+          "http": 200,
+          "role": "udhetar",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "51",
+              "statusi": "e_pranuar"
+            }
+          ]
+        }
+      ],
+      "notification": {
+        "id": "12",
+        "requestId": "51",
+        "unreadBefore": 1,
+        "unreadAfter": 0,
+        "otherSessionStatus": 403,
+        "repeatedAcceptanceStatus": 409
+      }
+    },
+    {
+      "trip": "java12-f6-b-7b573044-27eb-497e-8c83-5ed116cf467d",
+      "before": [
+        {
+          "id": "53",
+          "udhetari_id": "740030623599",
+          "statusi": "ne_pritje",
+          "vende": 1,
+          "njoftimet": []
+        },
+        {
+          "id": "55",
+          "udhetari_id": "825263197089",
+          "statusi": "ne_pritje",
+          "vende": 1,
+          "njoftimet": []
+        }
+      ],
+      "order": [
+        "55",
+        "53"
+      ],
+      "gatePid": 2964,
+      "overlap": {
+        "at": "2026-12-10T18:39:00.329Z",
+        "pids": [
+          911,
+          3044
+        ]
+      },
+      "gate": {
+        "ok": true
+      },
+      "results": [
+        {
+          "id": "55",
+          "started": "2026-12-10T18:38:59.694Z",
+          "ended": "2026-12-10T18:39:08.710Z",
+          "durationMs": 9016,
+          "http": 200,
+          "body": {
+            "sukses": true
+          }
+        },
+        {
+          "id": "53",
+          "started": "2026-12-10T18:38:59.694Z",
+          "ended": "2026-12-10T18:39:08.714Z",
+          "durationMs": 9019,
+          "http": 409,
+          "body": {
+            "error": "Pranimi nuk lejohet ose eshte kryer me pare"
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "53",
+          "udhetari_id": "740030623599",
+          "statusi": "ne_pritje",
+          "vende": 0,
+          "njoftimet": []
+        },
+        {
+          "id": "55",
+          "udhetari_id": "825263197089",
+          "statusi": "e_pranuar",
+          "vende": 0,
+          "njoftimet": [
+            "13"
+          ]
+        }
+      ],
+      "reads": [
+        {
+          "http": 200,
+          "role": "shofer",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "53",
+              "statusi": "ne_pritje"
+            },
+            {
+              "id": "55",
+              "statusi": "e_pranuar"
+            }
+          ]
+        },
+        {
+          "http": 200,
+          "role": "udhetar",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "53",
+              "statusi": "ne_pritje"
+            }
+          ]
+        },
+        {
+          "http": 200,
+          "role": "udhetar",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "55",
+              "statusi": "e_pranuar"
+            }
+          ]
+        }
+      ],
+      "notification": {
+        "id": "13",
+        "requestId": "55",
+        "unreadBefore": 1,
+        "unreadAfter": 0,
+        "otherSessionStatus": 403,
+        "repeatedAcceptanceStatus": 409
+      }
+    }
+  ],
+  "favorite": {
+    "requests": [
+      200,
+      200
+    ],
+    "storedRows": 1,
+    "visibleToOtherRider": false,
+    "removed": true
+  },
+  "requestCreation": {
+    "initialStatus": 200,
+    "duplicateStatus": 409,
+    "openSeats": 1
+  },
+  "panel": {
+    "ownerSeesRequest": true,
+    "otherDriverSeesRequest": false
+  },
+  "rejected": [
+    403,
+    409,
+    400
+  ],
+  "browserSync": {
+    "driverUpdatedWithoutReload": true,
+    "riderKeptOldSeatsOffline": true,
+    "riderUpdatedAfterReconnect": true
+  },
+  "zero": {
+    "trip": "java12-f6-b-7b573044-27eb-497e-8c83-5ed116cf467d",
+    "id": "57",
+    "before": [
+      {
+        "id": "53",
+        "udhetari_id": "740030623599",
+        "statusi": "ne_pritje",
+        "vende": 0,
+        "njoftimet": []
+      },
+      {
+        "id": "55",
+        "udhetari_id": "825263197089",
+        "statusi": "e_pranuar",
+        "vende": 0,
+        "njoftimet": [
+          "13"
+        ]
+      },
+      {
+        "id": "57",
+        "udhetari_id": "968636690913",
+        "statusi": "ne_pritje",
+        "vende": 0,
+        "njoftimet": []
+      }
+    ],
+    "attempt": {
+      "id": "57",
+      "started": "2026-12-10T18:39:15.158Z",
+      "ended": "2026-12-10T18:39:15.874Z",
+      "durationMs": 716,
+      "http": 409,
+      "body": {
+        "error": "Pranimi nuk lejohet ose eshte kryer me pare"
+      }
+    },
+    "after": [
+      {
+        "id": "53",
+        "udhetari_id": "740030623599",
+        "statusi": "ne_pritje",
+        "vende": 0,
+        "njoftimet": []
+      },
+      {
+        "id": "55",
+        "udhetari_id": "825263197089",
+        "statusi": "e_pranuar",
+        "vende": 0,
+        "njoftimet": [
+          "13"
+        ]
+      },
+      {
+        "id": "57",
+        "udhetari_id": "968636690913",
+        "statusi": "ne_pritje",
+        "vende": 0,
+        "njoftimet": []
+      }
+    ],
+    "thirdRead": {
+      "http": 200,
+      "role": "udhetar",
+      "vende": 0,
+      "kerkesat": [
+        {
+          "id": "57",
+          "statusi": "ne_pritje"
+        }
+      ]
+    },
+    "bookingStatus": 409
+  },
+  "passed": true,
+  "cleanup": {
+    "njoftimet": 2,
+    "kerkesat": 5,
+    "udhetimet": 2,
+    "profilet": 5
+  }
+}

@@ -27,14 +27,14 @@ async function readPublicList(request) {
   const cache = await caches.open(CACHE);
 
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { signal: AbortSignal.timeout(8000) });
 
     if (!response.ok ||
         !response.headers.get("content-type")?.includes("application/json")) {
       throw new Error("Lista nuk erdhi nga serveri");
     }
 
-    const headers = new Headers(response.headers);
+    const headers = new Headers({ "Content-Type": "application/json" });
     headers.set("x-rideshare-source", "network");
     headers.set("x-rideshare-saved-at", new Date().toISOString());
 
@@ -60,7 +60,9 @@ async function readPublicList(request) {
       });
     }
 
-    const headers = new Headers(saved.headers);
+    const headers = new Headers({ "Content-Type": "application/json" });
+    const savedAt = saved.headers.get("x-rideshare-saved-at");
+    if (savedAt) headers.set("x-rideshare-saved-at", savedAt);
     headers.set("x-rideshare-source", "cache");
 
     return new Response(await saved.text(), {
@@ -69,6 +71,24 @@ async function readPublicList(request) {
     });
   }
 }
+
+self.addEventListener("message", event => {
+  if (!event.source?.url ||
+      new URL(event.source.url).pathname !== "/" ||
+      event.data?.type !== "save-public-trips" ||
+      !Array.isArray(event.data.trips)) {
+    return;
+  }
+
+  const trips = event.data.trips.map(
+    ({ id, nisja, destinacioni, ora, vendtakimi, vende }) =>
+      ({ id, nisja, destinacioni, ora, vendtakimi, vende })
+  );
+  event.waitUntil(caches.open(CACHE).then(cache => cache.put(API, Response.json(
+    { trips },
+    { headers: { "x-rideshare-saved-at": new Date().toISOString() } }
+  ))));
+});
 
 self.addEventListener("fetch", event => {
   const request = event.request;

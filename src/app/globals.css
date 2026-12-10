@@ -5,13 +5,6 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -32,3 +25,22 @@ main { max-width: 720px; margin: auto; padding: 24px; }
 .trip-card { border: 1px solid #8090aa; border-radius: 12px; padding: 18px; }
 .action { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; padding: 8px 14px; border-radius: 8px; background: #3548d4; color: white; text-decoration: none; }
 .action:disabled { background: #39455b; color: #e4eaf4; cursor: default; }
+
+#filtri-udhetimeve {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 16px;
+  padding: 8px 12px;
+  border: 1px solid #8090aa;
+  border-radius: 8px;
+  background: #0b1220;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+
+:is(a, button, input):focus-visible {
+  outline: 2px solid #89ddff;
+  outline-offset: 3px;
+}

@@ -1,6 +1,6 @@
 ﻿import { sql } from "@/lib/db";
 import { profiliIm } from "@/lib/lejet";
-import { pranoKerkesenEPrones, validoIdKerkese } from "../../../../../lib/kerkesat";
+import { krijoKerkese, pranoKerkesenEPrones, validoIdKerkese } from "../../../../../lib/kerkesat";
 
 export const dynamic = "force-dynamic";
 
@@ -71,28 +71,13 @@ export async function POST(request: Request, { params }: Context) {
     if (!p) return pergjigje({ error: "Hyr ne llogari" }, 401);
 
     const { id } = await params;
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
+    if (!body || !["kerko", "prano"].includes(body.veprimi)) {
+      return pergjigje({ error: "Veprim i pavlefshëm" }, 400);
+    }
 
     if (body.veprimi === "kerko" && p.roli === "udhetar") {
-      const rows = await sql`
-        INSERT INTO kerkesat
-          (udhetimi_id, udhetari_id, statusi)
-        SELECT u.id, ${p.id}, 'ne_pritje'
-        FROM udhetimet u
-        WHERE u.id = ${id}
-          AND u.vende > 0
-          AND u.shofer_id IS NOT NULL
-          AND u.shofer_id <> ${p.id}
-          AND NOT EXISTS (
-            SELECT 1 FROM kerkesat
-            WHERE udhetimi_id = u.id
-            AND udhetari_id = ${p.id}
-          )
-        ON CONFLICT DO NOTHING
-        RETURNING id
-      `;
-
-      if (!rows.length) {
+      if (!(await krijoKerkese(id, p.id))) {
         return pergjigje({
           error: "Kerkesa ekziston ose nuk ka vende te lira"
         }, 409);

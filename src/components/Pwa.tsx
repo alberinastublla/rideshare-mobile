@@ -6,36 +6,7 @@ export default function Pwa() {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
 
-    let cancelled = false;
-
-    async function warmSnapshot() {
-      if (cancelled || !navigator.serviceWorker.controller) return;
-
-      try {
-        await fetch("/api/udhetimet", { cache: "no-store" });
-      } catch {
-        // Nuk ka internet.
-      }
-    }
-
-    navigator.serviceWorker.addEventListener(
-      "controllerchange",
-      warmSnapshot
-    );
-
-    navigator.serviceWorker
-      .register("/sw.js", { scope: "/" })
-      .then(() => navigator.serviceWorker.ready)
-      .then(warmSnapshot)
-      .catch(() => {});
-
-    return () => {
-      cancelled = true;
-      navigator.serviceWorker.removeEventListener(
-        "controllerchange",
-        warmSnapshot
-      );
-    };
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
   }, []);
 
   return (

@@ -1,0 +1,368 @@
+﻿{
+  "timestamp": "2026-12-10T14:13:24.970Z",
+  "profiles": [
+    {
+      "id": "691065991151",
+      "name": "Java12-F6-0-97fde863-5462-4d27-b269-9dbcd1b7a1ab",
+      "role": "shofer"
+    },
+    {
+      "id": "781614782649",
+      "name": "Java12-F6-1-97fde863-5462-4d27-b269-9dbcd1b7a1ab",
+      "role": "udhetar"
+    },
+    {
+      "id": "884230788344",
+      "name": "Java12-F6-2-97fde863-5462-4d27-b269-9dbcd1b7a1ab",
+      "role": "udhetar"
+    },
+    {
+      "id": "955018127335",
+      "name": "Java12-F6-3-97fde863-5462-4d27-b269-9dbcd1b7a1ab",
+      "role": "udhetar"
+    }
+  ],
+  "trips": [
+    "java12-f6-a-97fde863-5462-4d27-b269-9dbcd1b7a1ab",
+    "java12-f6-b-97fde863-5462-4d27-b269-9dbcd1b7a1ab"
+  ],
+  "rounds": [
+    {
+      "trip": "java12-f6-a-97fde863-5462-4d27-b269-9dbcd1b7a1ab",
+      "before": [
+        {
+          "id": "23",
+          "udhetari_id": "781614782649",
+          "statusi": "ne_pritje",
+          "vende": 1,
+          "njoftimet": []
+        },
+        {
+          "id": "25",
+          "udhetari_id": "884230788344",
+          "statusi": "ne_pritje",
+          "vende": 1,
+          "njoftimet": []
+        }
+      ],
+      "order": [
+        "23",
+        "25"
+      ],
+      "gatePid": 1001,
+      "overlap": {
+        "at": "2026-12-10T14:13:57.374Z",
+        "pids": [
+          1019,
+          1024
+        ]
+      },
+      "gate": {
+        "ok": true
+      },
+      "results": [
+        {
+          "id": "23",
+          "started": "2026-12-10T14:13:56.529Z",
+          "ended": "2026-12-10T14:14:05.484Z",
+          "durationMs": 8955,
+          "http": 200,
+          "body": {
+            "sukses": true
+          }
+        },
+        {
+          "id": "25",
+          "started": "2026-12-10T14:13:56.530Z",
+          "ended": "2026-12-10T14:14:05.494Z",
+          "durationMs": 8964,
+          "http": 409,
+          "body": {
+            "error": "Pranimi nuk lejohet ose eshte kryer me pare"
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "23",
+          "udhetari_id": "781614782649",
+          "statusi": "e_pranuar",
+          "vende": 0,
+          "njoftimet": [
+            "8"
+          ]
+        },
+        {
+          "id": "25",
+          "udhetari_id": "884230788344",
+          "statusi": "ne_pritje",
+          "vende": 0,
+          "njoftimet": []
+        }
+      ],
+      "reads": [
+        {
+          "http": 200,
+          "role": "shofer",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "23",
+              "statusi": "e_pranuar"
+            },
+            {
+              "id": "25",
+              "statusi": "ne_pritje"
+            }
+          ]
+        },
+        {
+          "http": 200,
+          "role": "udhetar",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "23",
+              "statusi": "e_pranuar"
+            }
+          ]
+        },
+        {
+          "http": 200,
+          "role": "udhetar",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "25",
+              "statusi": "ne_pritje"
+            }
+          ]
+        }
+      ],
+      "notification": {
+        "id": "8",
+        "requestId": "23",
+        "unreadBefore": 1,
+        "unreadAfter": 0,
+        "otherSessionStatus": 403,
+        "repeatedAcceptanceStatus": 409
+      }
+    },
+    {
+      "trip": "java12-f6-b-97fde863-5462-4d27-b269-9dbcd1b7a1ab",
+      "before": [
+        {
+          "id": "27",
+          "udhetari_id": "781614782649",
+          "statusi": "ne_pritje",
+          "vende": 1,
+          "njoftimet": []
+        },
+        {
+          "id": "29",
+          "udhetari_id": "884230788344",
+          "statusi": "ne_pritje",
+          "vende": 1,
+          "njoftimet": []
+        }
+      ],
+      "order": [
+        "29",
+        "27"
+      ],
+      "gatePid": 1019,
+      "overlap": {
+        "at": "2026-12-10T14:14:12.454Z",
+        "pids": [
+          1001,
+          1024
+        ]
+      },
+      "gate": {
+        "ok": true
+      },
+      "results": [
+        {
+          "id": "29",
+          "started": "2026-12-10T14:14:11.574Z",
+          "ended": "2026-12-10T14:14:20.572Z",
+          "durationMs": 9001,
+          "http": 200,
+          "body": {
+            "sukses": true
+          }
+        },
+        {
+          "id": "27",
+          "started": "2026-12-10T14:14:11.574Z",
+          "ended": "2026-12-10T14:14:20.579Z",
+          "durationMs": 9005,
+          "http": 409,
+          "body": {
+            "error": "Pranimi nuk lejohet ose eshte kryer me pare"
+          }
+        }
+      ],
+      "after": [
+        {
+          "id": "27",
+          "udhetari_id": "781614782649",
+          "statusi": "ne_pritje",
+          "vende": 0,
+          "njoftimet": []
+        },
+        {
+          "id": "29",
+          "udhetari_id": "884230788344",
+          "statusi": "e_pranuar",
+          "vende": 0,
+          "njoftimet": [
+            "9"
+          ]
+        }
+      ],
+      "reads": [
+        {
+          "http": 200,
+          "role": "shofer",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "27",
+              "statusi": "ne_pritje"
+            },
+            {
+              "id": "29",
+              "statusi": "e_pranuar"
+            }
+          ]
+        },
+        {
+          "http": 200,
+          "role": "udhetar",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "27",
+              "statusi": "ne_pritje"
+            }
+          ]
+        },
+        {
+          "http": 200,
+          "role": "udhetar",
+          "vende": 0,
+          "kerkesat": [
+            {
+              "id": "29",
+              "statusi": "e_pranuar"
+            }
+          ]
+        }
+      ],
+      "notification": {
+        "id": "9",
+        "requestId": "29",
+        "unreadBefore": 1,
+        "unreadAfter": 0,
+        "otherSessionStatus": 403,
+        "repeatedAcceptanceStatus": 409
+      }
+    }
+  ],
+  "favorite": {
+    "requests": [
+      200,
+      200
+    ],
+    "storedRows": 1,
+    "visibleToOtherRider": false
+  },
+  "requestCreation": {
+    "initialStatus": 200,
+    "duplicateStatus": 409,
+    "openSeats": 1
+  },
+  "zero": {
+    "trip": "java12-f6-b-97fde863-5462-4d27-b269-9dbcd1b7a1ab",
+    "id": "31",
+    "before": [
+      {
+        "id": "27",
+        "udhetari_id": "781614782649",
+        "statusi": "ne_pritje",
+        "vende": 0,
+        "njoftimet": []
+      },
+      {
+        "id": "29",
+        "udhetari_id": "884230788344",
+        "statusi": "e_pranuar",
+        "vende": 0,
+        "njoftimet": [
+          "9"
+        ]
+      },
+      {
+        "id": "31",
+        "udhetari_id": "955018127335",
+        "statusi": "ne_pritje",
+        "vende": 0,
+        "njoftimet": []
+      }
+    ],
+    "attempt": {
+      "id": "31",
+      "started": "2026-12-10T14:14:26.287Z",
+      "ended": "2026-12-10T14:14:26.825Z",
+      "durationMs": 537,
+      "http": 409,
+      "body": {
+        "error": "Pranimi nuk lejohet ose eshte kryer me pare"
+      }
+    },
+    "after": [
+      {
+        "id": "27",
+        "udhetari_id": "781614782649",
+        "statusi": "ne_pritje",
+        "vende": 0,
+        "njoftimet": []
+      },
+      {
+        "id": "29",
+        "udhetari_id": "884230788344",
+        "statusi": "e_pranuar",
+        "vende": 0,
+        "njoftimet": [
+          "9"
+        ]
+      },
+      {
+        "id": "31",
+        "udhetari_id": "955018127335",
+        "statusi": "ne_pritje",
+        "vende": 0,
+        "njoftimet": []
+      }
+    ],
+    "thirdRead": {
+      "http": 200,
+      "role": "udhetar",
+      "vende": 0,
+      "kerkesat": [
+        {
+          "id": "31",
+          "statusi": "ne_pritje"
+        }
+      ]
+    }
+  },
+  "passed": true,
+  "cleanup": {
+    "njoftimet": 2,
+    "kerkesat": 5,
+    "udhetimet": 2,
+    "profilet": 4
+  }
+}

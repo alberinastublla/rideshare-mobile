@@ -1,93 +1,97 @@
-﻿"use client";
+"use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export default function ButoniPreferuar({ udhetimiId }: { udhetimiId: string }) {
   const [preferuar, setPreferuar] = useState(false);
   const [dukeRuajtur, setDukeRuajtur] = useState(false);
   const [dukeNgarkuar, setDukeNgarkuar] = useState(true);
+  const [duhetHyrje, setDuhetHyrje] = useState(false);
   const [gabim, setGabim] = useState("");
   const dukeKryer = useRef(false);
+  const endpoint = `/api/preferuarat?udhetimiId=${encodeURIComponent(udhetimiId)}`;
 
   useEffect(() => {
-    let aktiv = true;
+    const controller = new AbortController();
 
     async function kontrollo() {
+      setDukeNgarkuar(true);
+      setGabim("");
+      setDuhetHyrje(false);
       try {
-        const res = await fetch(
-          `/api/preferuarat?udhetimiId=${encodeURIComponent(udhetimiId)}`,
-          { cache: "no-store" }
-        );
-        if (!res.ok) throw new Error("Nuk u lexuan te preferuarat.");
+        const res = await fetch(endpoint, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if (res.status === 401) {
+          setDuhetHyrje(true);
+          return;
+        }
+        if (!res.ok) throw new Error("Nuk u lexuan të preferuarat.");
 
         const data = await res.json();
-        if (aktiv) setPreferuar(data.preferuar === true);
+        if (!controller.signal.aborted) setPreferuar(data.preferuar === true);
       } catch {
-        if (aktiv) setGabim("Nuk u lexua gjendja. Rifresko faqen.");
+        if (!controller.signal.aborted) setGabim("Nuk u lexua gjendja. Rifresko faqen.");
       } finally {
-        if (aktiv) setDukeNgarkuar(false);
+        if (!controller.signal.aborted) setDukeNgarkuar(false);
       }
     }
 
     kontrollo();
-    return () => { aktiv = false; };
-  }, [udhetimiId]);
+    return () => controller.abort();
+  }, [endpoint]);
 
-  async function ruaj() {
-    if (dukeKryer.current || preferuar || dukeNgarkuar) return;
+  async function ndrysho() {
+    if (dukeKryer.current || dukeNgarkuar) return;
 
     dukeKryer.current = true;
+    const mePare = preferuar;
+    const synimi = !mePare;
     setGabim("");
-    setPreferuar(true);
+    setPreferuar(synimi);
     setDukeRuajtur(true);
 
     try {
-      const res = await fetch("/api/preferuarat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ udhetimiId }),
-      });
+      const res = synimi
+        ? await fetch("/api/preferuarat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ udhetimiId }),
+          })
+        : await fetch(endpoint, { method: "DELETE" });
 
-      if (!res.ok) throw new Error("Ruajtja deshtoi.");
-      setPreferuar(true);
+      if (!res.ok) throw new Error("Përditësimi dështoi.");
     } catch {
-      setPreferuar(false);
-      setGabim("Ruajtja deshtoi. Provo perseri.");
+      setPreferuar(mePare);
+      setGabim("Përditësimi dështoi. Provo përsëri.");
     } finally {
       dukeKryer.current = false;
       setDukeRuajtur(false);
     }
   }
 
+  if (duhetHyrje) return <p><Link href="/panel">Hyr për të ruajtur udhëtimin</Link></p>;
+
   return (
     <section>
       <button
         className="action"
         type="button"
-        onClick={ruaj}
-        disabled={dukeNgarkuar || dukeRuajtur || preferuar}
+        aria-pressed={preferuar}
+        onClick={ndrysho}
+        disabled={dukeNgarkuar || dukeRuajtur}
       >
         {dukeNgarkuar
-          ? "Duke kontrolluar..."
+          ? "Duke kontrolluar…"
           : dukeRuajtur
-            ? "Duke ruajtur..."
+            ? "Duke ruajtur…"
             : preferuar
-              ? "U ruajt te te preferuarat"
-              : "Ruaj udhetimin te te preferuarat"}
+              ? "Hiqe nga të preferuarat"
+              : "Ruaj udhëtimin te të preferuarat"}
       </button>
-
-      {gabim && (
-        <div role="alert">
-          <p>{gabim}</p>
-          <button type="button" onClick={ruaj} disabled={dukeRuajtur || dukeNgarkuar}>
-            Provo perseri
-          </button>
-        </div>
-      )}
-
-      {preferuar && !dukeRuajtur && (
-        <p role="status">Udhetimi eshte ruajtur me sukses.</p>
-      )}
+      {gabim && <p role="alert">{gabim}</p>}
     </section>
   );
 }

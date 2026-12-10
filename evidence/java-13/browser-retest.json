@@ -1,0 +1,21 @@
+{
+  "passed": [
+    "Lista dhe gjerësia 1280",
+    "Lista dhe gjerësia 412",
+    "Filtri dhe detajet",
+    "404 dhe kthimi te lista",
+    "PWA, manifesti dhe kopja offline",
+    "API pa sesion",
+    "Rikthimi i të preferuarave pas gabimit",
+    "Geo 1 · pa kërkesë automatike",
+    "Geo 2 · konfirmimi manual",
+    "Geo 3 · ruajtja e vlerës së konfirmuar",
+    "Geo 4 · teksti bosh",
+    "Geo success",
+    "Geo denied",
+    "Geo timeout",
+    "Geo unavailable",
+    "Pa gabime të papritura në Console"
+  ],
+  "unexpectedConsoleErrors": []
+}

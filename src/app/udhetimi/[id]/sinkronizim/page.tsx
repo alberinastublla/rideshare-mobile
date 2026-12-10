@@ -21,7 +21,8 @@ export default async function Sinkronizimi({
     return (
       <main>
         <h1>RideShare - Java 10</h1>
-        <a className="action" href="/api/auth/signin">
+        {/* OAuth nis me një navigim te API-ja e autentifikimit. */}
+        <a className="action" href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/udhetimi/${encodeURIComponent(id)}/sinkronizim`)}`}>
           Hyr me GitHub
         </a>
       </main>
