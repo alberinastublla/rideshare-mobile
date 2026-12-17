@@ -31,6 +31,7 @@ Në [RideShare në Vercel](https://rideshare-mobile-two.vercel.app), në iPhone 
 | Para pranimit | K-76 në pritje, 2 vende të lira |
 | Pas pranimit | K-76 `e_pranuar`, **1 vend i lirë** |
 | Njoftimi | N-27 u krijua në 20:39:54 CET për udhëtaren e K-76. U regjistrua vetëm një njoftim pranimi. |
+| Pas rifreskimit në iPhone | Si në pamjen e shoferit, ashtu edhe në atë të udhëtares, K-76 shfaqej e pranuar dhe kishte **1 vend të lirë**. |
 | Rileximet në 20:42 dhe 20:46 CET | Neon dhe API-ja publike `/api/udhetimet` (HTTP 200) treguan **1 vend të lirë** në të dyja kontrollet. |
 
 [Kontrolli i parë](evidence/java-14/K76-N27.json) dhe [rileximi i dytë](evidence/java-14/K76-N27-rilexim.json) konfirmojnë uljen me një vend krahasuar me gjendjen para pranimit (2 → 1). N-27 i përket udhëtares së K-76. Në momentin e rileximit njoftimi figuronte ende si i palexuar. Në rastin e automatizuar U7 kishte vetëm një vend, prandaj pas pranimit mbetën zero.
@@ -55,7 +56,7 @@ Pas publikimit, në dy sesione Chrome me emulim iPhone 13, hyrja nga paneli dhe 
 
 ### Kërkesa që mungonte në panelin e shoferit
 
-Në provën fizike me dy llogari, udhëtarja dërgoi kërkesën, por shoferi nuk e pa pas rifreskimit. Leximi në Neon tregoi se kërkesa ishte ruajtur me statusin `ne_pritje` për udhëtimin 1, Prishtinë – AAB në 08:00. Llogaritë GitHub kishin role të ndryshme dhe udhëtarja kishte kërkesa të mëparshme në të njëjtin profil. Udhëtimi 1 i përkiste një profili fiktiv nga skema e Javës 5. Paneli shfaq vetëm kërkesat për udhëtimet në pronësi të shoferit të identifikuar. Sistemi krijonte njoftim vetëm për udhëtaren pas pranimit.
+Në provën e parë, para korrigjimit, udhëtarja dërgoi kërkesën, por shoferi nuk e pa pas rifreskimit. Leximi në Neon tregoi se kërkesa ishte ruajtur me statusin `ne_pritje` për udhëtimin 1, Prishtinë – AAB në 08:00. Llogaritë GitHub kishin role të ndryshme dhe udhëtarja kishte kërkesa të mëparshme në të njëjtin profil. Udhëtimi 1 i përkiste një profili fiktiv nga skema e Javës 5. Paneli shfaq vetëm kërkesat për udhëtimet në pronësi të shoferit të identifikuar. Sistemi krijonte njoftim vetëm për udhëtaren pas pranimit.
 
 Me miratim, në Neon u ndryshua pronari vetëm për udhëtimin 1. U caktua pronari i udhëtimeve 2 dhe 10–13 dhe iu krijua njoftimi i munguar. Rileximi konfirmoi pronarin dhe marrësin e saktë, statusin në pritje dhe 2 vende të lira. Kërkesa ekzistuese nuk u pranua gjatë korrigjimit.
 
@@ -69,7 +70,7 @@ Nga rrënja `rideshare-mobile/` përdor `npm ci`, zbato skemat sipas [README](RE
 
 ## Kufizimet dhe hapi i ardhshëm
 
-Pranimi fizik dhe marrja e njoftimit u konfirmuan. Numri pas pranimit u verifikua në Neon dhe në API. Mbetet të dokumentohet veçmas çfarë shfaqën të dyja pamjet fizike pas rifreskimit. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
+Rezultati i të dyja pamjeve pas rifreskimit përputhej me gjendjen e ruajtur në Neon dhe të kthyer nga API-ja publike. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
 
 ## Përdorimi i AI
 
