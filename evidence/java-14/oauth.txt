@@ -1,0 +1,17 @@
+RideShare | 2026-12-17 | Vercel Production
+https://rideshare-mobile-two.vercel.app
+Deployment dpl_4tG7KXVTKZqZhqykWeTByGZhvSB9 READY
+SHA 94a6564e66def3e14af6438048252a72a882fa22
+https://github.com/alberinastublla/rideshare-mobile/actions/runs/50130568454
+
+Chrome / Playwright, iPhone 13, dy sesione të izoluara
+/panel -> GitHub login | RideShare Production | client_id OK | redirect_uri https://rideshare-mobile-two.vercel.app/api/auth/callback/github | mismatch before login: false
+/udhetimi/2/sinkronizim -> GitHub login | RideShare Production | client_id OK | redirect_uri https://rideshare-mobile-two.vercel.app/api/auth/callback/github | mismatch before login: false
+
+Lista publike: 7 udhëtime në 320, 390, 430, 768 dhe 1440 px
+Filtrimi dhe hapja e /udhetimi/1: Prishtinë – AAB
+offline OK
+GET /api/udhetimet/2/gjendja pa sesion: 401
+
+Ritestimi fizik në iPhone, konfirmim nga studentja pas autorizimit në GitHub
+“Po, u hap profili”

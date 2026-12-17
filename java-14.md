@@ -28,11 +28,17 @@ Kontrolli lokal ishte manual. [Workflow](.github/workflows/kontrolli.yml) automa
 
 Gjatë hyrjes nga iPhone, GitHub shfaqi “The redirect_uri is not associated with this application.” Prova u ndal para kthimit te RideShare. Në Production, si lista e ofruesve të NextAuth ashtu edhe kërkesa e autorizimit dërguan `https://rideshare-mobile-two.vercel.app/api/auth/callback/github`. Në një sesion të ri Chrome arrita deri te formulari i GitHub. Kjo nuk provon përfundimin e hyrjes.
 
-Konfigurimi i ofruesit dhe rruga e autentikimit janë identike në të dyja dosjet. Nuk u gjet dëshmi që ndryshimi i Root Directory shkaktoi gabimin. NextAuth v4 përdorte domenin e kërkesës në Vercel. Për të fiksuar adresën publike, u vendos `NEXTAUTH_URL=https://rideshare-mobile-two.vercel.app` vetëm në Production. Nuk u ndryshuan kredencialet ose kontrollet e hyrjes.
+Konfigurimi i ofruesit dhe rruga e autentikimit janë identike në të dyja dosjet. Nuk u gjet dëshmi që ndryshimi i Root Directory shkaktoi gabimin. NextAuth v4 përdorte domenin e kërkesës në Vercel. Për të fiksuar adresën publike, u vendos `NEXTAUTH_URL=https://rideshare-mobile-two.vercel.app` vetëm në Production. Kontrollet e hyrjes mbetën aktive.
 
-Klienti OAuth është i njëjtë si në zhvillimin lokal. Adresa e regjistruar në GitHub mbetet për t’u verifikuar nga pronarja. Te [OAuth Apps](https://github.com/settings/developers) duhet hapur klienti i RideShare, kontrolluar fusha **Authorization callback URL** dhe ruajtur adresa e plotë e mësipërme me **Update application**. Për zhvillimin lokal rekomandohet klient i veçantë. Ritestimi në Safari privat duhet të nisë nga Paneli im dhe të përfundojë me hapjen e profilit pas kthimit nga GitHub.
+Gabimi u përsërit në iPhone me dy llogari GitHub. Prova me butonin “Hyr me GitHub” tregoi që versioni publik hapte **RideShare Java 5 – Alberina**, ndërsa callback-u publik ishte konfiguruar te **RideShare Production**. Shkaku ishte zgjedhja e klientit të gabuar. Vendosja e NEXTAUTH_URL nuk e ndryshoi klientin.
 
-Prova në telefon fizik mbetet e hapur. Duhet të hyj me dy llogari prove, të kërkoj si Arta dhe të pranoj si Dritoni. Pas rifreskimit pres pranim dhe 0 vende në të dyja pamjet. Ky rezultat ende nuk është vëzhguar në telefon.
+Në Vercel Production u përditësua `GITHUB_ID` dhe pronarja ruajti `GITHUB_SECRET` të të njëjtit aplikacion OAuth. U ripublikua commit-i `94a6564e66def3e14af6438048252a72a882fa22` i verifikuar nga [GitHub Actions](https://github.com/alberinastublla/rideshare-mobile/actions/runs/50130568454). Sekretet nuk u përfshinë në repository. Ndryshimi i konfigurimit nuk kërkoi ndryshime në kodin e aplikacionit.
+
+Pas publikimit, në dy sesione Chrome me emulim iPhone 13, hyrja nga paneli dhe nga pamja e sinkronizimit hapi [RideShare Production në GitHub](evidence/java-14/oauth-login.png). Të dyja kërkesat dërguan identifikuesin e ri dhe callback-un e saktë. Lista publike shfaqi 7 udhëtime, leximi offline funksionoi dhe API-ja e mbrojtur ktheu 401 pa sesion. Shih [dëshminë e ritestimit](evidence/java-14/oauth.txt).
+
+**Ritestimi fizik kaloi për një llogari.** Në Safari privat në iPhone hapa panelin, u identifikova me GitHub dhe u ktheva te profili im në RideShare. Gabimi i adresës së kthimit nuk u përsërit.
+
+Prova me dy role në telefon mbetet e hapur. Duhet të hyj me dy llogari prove, të kërkoj si Arta dhe të pranoj si Dritoni. Pas rifreskimit pres pranim dhe 0 vende në të dyja pamjet. Ky rezultat ende nuk është vëzhguar në telefon.
 
 ## Prova 3 — Udhëzimet në README
 
@@ -40,8 +46,8 @@ Nga rrënja `rideshare-mobile/` përdor `npm ci`, zbato skemat sipas [README](RE
 
 ## Kufizimet dhe hapi i ardhshëm
 
-Mbeten hyrja reale përmes GitHub dhe prova në telefon me dy llogari. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
+Hyrja u verifikua për një llogari. Mbetet prova në telefon me dy role. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
 
 ## Përdorimi i AI
 
-Codex ndihmoi me analizën, ndryshimet, testet, ekzekutimin lokal, emulimin dhe dokumentimin. Dëshmitë janë rezultate të ekzekutimeve nga agjenti. Verifikimi personal i studentes në telefon mbetet për t’u kryer.
+Codex ndihmoi me analizën, ndryshimet, testet, ekzekutimin lokal, emulimin dhe dokumentimin. Dëshmitë janë rezultate të ekzekutimeve nga agjenti. Studentja e riprodhoi personalisht gabimin në iPhone dhe konfirmoi hapjen e profilit pas korrigjimit.
