@@ -6,7 +6,7 @@ Java 13 trajtoi performancën e listës. Këtë javë shtova prova të përsëri
 
 ## Prova 1 — Testet dhe ndërtimi
 
-Baza ishte `9789bbfa24a037816c6bff4b9e07ad5d3dd5ffe5`. Provat u kryen mbi ndryshimet lokale të Javës 14, ende pa SHA të ri. Pas `npm ci`, komanda `npm test` ekzekutoi [tri testet](tests/java-14.test.cjs). Kaluan 3/3, `npm run lint` dhe [npm run build](evidence/java-14/build.txt) me TypeScript. Nuk ka skript typecheck më vete.
+Baza ishte `9789bbfa24a037816c6bff4b9e07ad5d3dd5ffe5`. Versioni i testuar dhe i publikuar me ridizajnimin është `029a3bf6d60ea939634a1b1431e070476b7caaac`. Pas `npm ci`, komanda `npm test` ekzekutoi [tri testet](tests/java-14.test.cjs). Kaluan 3/3, `npm run lint` dhe [npm run build](evidence/java-14/build.txt) me TypeScript. Nuk ka skript typecheck më vete.
 
 U7 është Gjilan → AAB me pronar Dritonin, një vend dhe K2 të Artës në pritje. Çdo rast fillon me të dhëna të rivendosura. Testet integruese thërrasin funksionin POST me Request dhe lexojnë Response. Simulohet sesioni GitHub. Profili, pronësia, funksioni PL/pgSQL dhe trigger-i përdorin skemat e projektit në PGlite në memorie. Pas veprimit bëhet SELECT i ri. Nuk janë teste unitare apo prova OAuth përmes rrjetit.
 
@@ -18,13 +18,13 @@ U7 është Gjilan → AAB me pronar Dritonin, një vend dhe K2 të Artës në pr
 
 Përkohësisht në `schema-java12.sql` zëvendësova `SET vende = vende - 1` me `SET vende = vende`. [Testi 1 dështoi](evidence/java-14/gabimi.txt) sepse K2 u pranua por mbeti 1 vend në vend të 0. Riktheva skedarin origjinal dhe [ritestimi kaloi](evidence/java-14/ritestimi.txt).
 
-Kontrolli lokal ishte manual. [Workflow](.github/workflows/kontrolli.yml) automatizon instalimin, testet, lint dhe build me Node 22. Dështimi ndal hapat vijues të CI. Vercel ka proces të veçantë publikimi. [Actions](https://github.com/alberinastublla/rideshare-mobile/actions) ende nuk ka ekzekutim për këto ndryshime.
+Kontrolli lokal ishte manual. [Workflow](.github/workflows/kontrolli.yml) automatizon instalimin, testet, lint dhe build me Node 22. Dështimi ndal hapat vijues të CI. Vercel ka proces të veçantë publikimi. [GitHub Actions](https://github.com/alberinastublla/rideshare-mobile/actions/runs/50128028956) përfundoi me sukses për `029a3bf`.
 
 ## Prova 2 — Demonstrimi publik
 
-[RideShare në Vercel](https://rideshare-mobile-two.vercel.app) kishte [publikimin e Javës 13](evidence/java-14/github-java13.txt) me SHA `9789bbfa24a037816c6bff4b9e07ad5d3dd5ffe5`. Në Chrome me emulim 390 × 844, [dy sesionet pa hyrje](evidence/java-14/mobile-java13.txt) hapën [listën publike](evidence/java-14/mobile-java13.png) me HTTP 200. GET /api/udhetimet/2/gjendja ktheu 404 publikisht. [Lokalisht](evidence/java-14/pwa.txt) ktheu 401 pa sesion dhe lista u lexua online, offline dhe pas rilidhjes.
+[RideShare në Vercel](https://rideshare-mobile-two.vercel.app) u verifikua me SHA `029a3bf6d60ea939634a1b1431e070476b7caaac`. Publikimi i parë përdorte dosjen e vjetër aplikacioni. Pas përzgjedhjes së rrënjës së repository-t, Vercel ndërtoi të njëjtin commit të kontrolluar nga CI. Chrome shfaqi 7 udhëtime në gjerësi 320, 390, 430, 768 dhe 1440 px. Kaluan filtrimi, hapja e detajeve dhe leximi offline. Shih [telefonin e emuluar](evidence/java-14/ride-mobile.png), [desktopin](evidence/java-14/ride-desktop.png) dhe [kontrollet](evidence/java-14/publikimi.txt).
 
-Prova në telefon fizik mbetet e hapur. Pas publikimit duhet të krahasoj SHA-në e Actions me Source në Vercel, të hyj me dy llogari prove, të kërkoj si Arta dhe të pranoj si Dritoni. Pas rifreskimit pres pranim dhe 0 vende në të dyja pamjet. Ky rezultat ende nuk është vëzhguar në telefon.
+Prova në telefon fizik mbetet e hapur. Duhet të hyj me dy llogari prove, të kërkoj si Arta dhe të pranoj si Dritoni. Pas rifreskimit pres pranim dhe 0 vende në të dyja pamjet. Ky rezultat ende nuk është vëzhguar në telefon.
 
 ## Prova 3 — Udhëzimet në README
 
@@ -32,7 +32,7 @@ Nga rrënja `rideshare-mobile/` përdor `npm ci`, zbato skemat sipas [README](RE
 
 ## Kufizimet dhe hapi i ardhshëm
 
-Mbeten push, verifikimi i CI dhe i versionit të ri publik, kontrolli i konfigurimit privat në Vercel dhe prova në telefon. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
+Mbeten hyrja reale përmes GitHub dhe prova në telefon me dy llogari. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
 
 ## Përdorimi i AI
 

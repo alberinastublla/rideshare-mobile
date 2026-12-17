@@ -1,0 +1,17 @@
+2026-12-17
+029a3bf6d60ea939634a1b1431e070476b7caaac
+https://github.com/alberinastublla/rideshare-mobile/actions/runs/50128028956
+kontrolli success 54s (npm ci, npm test, npm run lint, npm run build)
+Vercel Production READY dpl_erTSJCYDVLMGisx7wSsbAbGTWnAT
+https://rideshare-mobile-two.vercel.app
+Chrome / Playwright: viewport width, trip count
+320 7
+390 7
+430 7
+768 7
+1440 7
+https://rideshare-mobile-two.vercel.app/udhetimi/1 Prishtine - AAB
+offline OK
+GET /api/udhetimet/2/gjendja (anonymous) 401
+node tests/java-12-neon.cjs passed=true
+cleanup: njoftimet=2 kerkesat=5 udhetimet=2 profilet=5
