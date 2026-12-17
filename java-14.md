@@ -6,7 +6,7 @@ Java 13 trajtoi performancën e listës. Këtë javë shtova prova të përsëri
 
 ## Prova 1 — Testet dhe ndërtimi
 
-Baza ishte `9789bbfa24a037816c6bff4b9e07ad5d3dd5ffe5`. Versioni i testuar dhe i publikuar me ridizajnimin është `029a3bf6d60ea939634a1b1431e070476b7caaac`. Pas `npm ci`, komanda `npm test` ekzekutoi [tri testet](tests/java-14.test.cjs). Kaluan 3/3, `npm run lint` dhe [npm run build](evidence/java-14/build.txt) me TypeScript. Nuk ka skript typecheck më vete.
+Baza ishte `9789bbfa24a037816c6bff4b9e07ad5d3dd5ffe5`. Versioni i testuar dhe i publikuar me ridizajnimin është `029a3bf6d60ea939634a1b1431e070476b7caaac`. Pas `npm ci`, komanda `npm test` ekzekutoi [testet integruese](tests/java-14.test.cjs). Fillimisht kaluan 3/3, `npm run lint` dhe [npm run build](evidence/java-14/build.txt) me TypeScript. Nuk ka skript typecheck më vete.
 
 U7 është Gjilan → AAB me pronar Dritonin, një vend dhe K2 të Artës në pritje. Çdo rast fillon me të dhëna të rivendosura. Testet integruese thërrasin funksionin POST me Request dhe lexojnë Response. Simulohet sesioni GitHub. Profili, pronësia, funksioni PL/pgSQL dhe trigger-i përdorin skemat e projektit në PGlite në memorie. Pas veprimit bëhet SELECT i ri. Nuk janë teste unitare apo prova OAuth përmes rrjetit.
 
@@ -38,7 +38,17 @@ Pas publikimit, në dy sesione Chrome me emulim iPhone 13, hyrja nga paneli dhe 
 
 **Ritestimi fizik kaloi për një llogari.** Në Safari privat në iPhone hapa panelin, u identifikova me GitHub dhe u ktheva te profili im në RideShare. Gabimi i adresës së kthimit nuk u përsërit.
 
-Prova me dy role në telefon mbetet e hapur. Duhet të hyj me dy llogari prove, të kërkoj si Arta dhe të pranoj si Dritoni. Pas rifreskimit pres pranim dhe 0 vende në të dyja pamjet. Ky rezultat ende nuk është vëzhguar në telefon.
+### Kërkesa që mungonte në panelin e shoferit
+
+Në provën fizike me dy llogari, udhëtarja dërgoi kërkesën, por shoferi nuk e pa pas rifreskimit. Leximi në Neon tregoi se kërkesa ishte ruajtur me statusin `ne_pritje` për udhëtimin 1, Prishtinë – AAB në 08:00. Llogaritë GitHub kishin role të ndryshme dhe udhëtarja kishte kërkesa të mëparshme në të njëjtin profil. Udhëtimi 1 i përkiste një profili fiktiv nga skema e Javës 5. Paneli shfaq vetëm kërkesat për udhëtimet në pronësi të shoferit të identifikuar. Sistemi krijonte njoftim vetëm për udhëtaren pas pranimit.
+
+Me miratim, në Neon u ndryshua pronari vetëm për udhëtimin 1. U caktua pronari i udhëtimeve 2 dhe 10–13 dhe iu krijua njoftimi i munguar. Rileximi konfirmoi pronarin dhe marrësin e saktë, statusin në pritje dhe 2 vende të lira. Kërkesa ekzistuese nuk u pranua gjatë korrigjimit.
+
+Kërkesa e re dhe njoftimi për pronarin ruhen në të njëjtin veprim SQL. Serveri kontrollon rolin dhe identitetin e pronarit. Njoftimi i shoferit shfaqet vetëm për kërkesat në pritje të udhëtimeve të tij. Paneli aktiv rifreskohet çdo 5 sekonda dhe pas rilidhjes.
+
+Në ritestim kaluan 5/5 teste, përfshirë dy provat e reja për njoftimet dhe pronarin fiktiv. [Testi HTTP me Neon](evidence/java-14/neon-sinkronizim.json) konfirmoi që shoferi tjetër nuk sheh kërkesat ose njoftimet. Në [dy sesione Chrome me emulim iPhone 13](evidence/java-14/flow.txt), me server lokal, identitete testuese dhe Neon, udhëtarja kërkoi vendin e fundit. Kërkesa u shfaq automatikisht në panel dhe shoferi mori njoftim. Pas pranimit nga paneli, udhëtarja mori konfirmimin dhe njoftimin. Pas rifreskimit të dyja pamjet treguan pranim dhe 0 vende. Rreshtat e provës u pastruan.
+
+Prova fizike pas korrigjimit mbetet e hapur. Për kërkesën ekzistuese në udhëtimin 1 pritet kalimi nga 2 vende në 1 pasi pronari ta pranojë.
 
 ## Prova 3 — Udhëzimet në README
 
@@ -46,7 +56,7 @@ Nga rrënja `rideshare-mobile/` përdor `npm ci`, zbato skemat sipas [README](RE
 
 ## Kufizimet dhe hapi i ardhshëm
 
-Hyrja u verifikua për një llogari. Mbetet prova në telefon me dy role. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
+Mbetet konfirmimi fizik i pranimit pas korrigjimit. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
 
 ## Përdorimi i AI
 

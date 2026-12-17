@@ -18,7 +18,8 @@ function stub(name, exports) {
 stub("server-only", {});
 stub("../src/lib/db.ts", { sql });
 stub("next-auth", { getServerSession: async () => ({ user: { id: user } }) });
-const { POST } = require("../src/app/api/udhetimet/[id]/gjendja/route.ts");
+const notices = require("../src/app/api/njoftimet/route.ts");
+const { GET, POST } = require("../src/app/api/udhetimet/[id]/gjendja/route.ts");
 
 before(async () => {
   for (const suffix of ["", "-java05", "-java09-java10", "-java11", "-java12"]) {
@@ -74,4 +75,55 @@ test("2 K1 merr vendin e fundit", async () => {
 test("3 Beni nuk ka leje", async () => {
   await accept("11", 2, 403);
   await check(1, ["ne_pritje"]);
+});
+
+test("4 Kërkesa dhe njoftimi arrijnë vetëm te pronari, pastaj te udhëtarja", async () => {
+  const params = { params: Promise.resolve({ id: "U9" }) };
+  const request = (body) => new Request("http://localhost/api", {
+    method: "POST", body: JSON.stringify(body)
+  });
+  const list = async () => (await notices.GET()).json();
+  const view = async () => (await GET(new Request("http://localhost/api"), params)).json();
+  user = "12";
+  const create = () => POST(request({ veprimi: "kerko", shofer_id: "10" }), params);
+  assert.equal((await create()).status, 200);
+  assert.equal((await create()).status, 409);
+  const [pending] = (await view()).kerkesat;
+  assert.equal(pending.statusi, "ne_pritje");
+  assert.equal((await list()).palexuar, 0);
+  user = "11";
+  assert.deepEqual((await view()).kerkesat, [pending]);
+  const inbox = await list();
+  assert.equal(inbox.palexuar, 1);
+  const [notice] = inbox.njoftimet;
+  assert.equal(notice.kerkesa_id, pending.id);
+  assert.equal(notice.udhetari, "Arta");
+  assert.equal(notice.lloji, "kerkese_e_re");
+  const open = () => notices.POST(request({ id: notice.id }));
+  user = "10";
+  assert.deepEqual((await view()).kerkesat, []);
+  assert.equal((await list()).njoftimet.length, 0);
+  assert.equal((await open()).status, 403);
+  user = "11";
+  assert.equal((await open()).status, 200);
+  assert.equal((await list()).palexuar, 0);
+  assert.equal((await POST(request({veprimi:"prano",kerkesaId:pending.id}), params)).status, 200);
+  assert.equal((await list()).njoftimet.length, 0);
+  const accepted = await view();
+  assert.equal(accepted.vende, 0);
+  assert.equal(accepted.kerkesat[0].statusi, "e_pranuar");
+  user = "12";
+  assert.equal((await view()).vende, 0);
+  assert.equal((await view()).kerkesat[0].statusi, "e_pranuar");
+  assert.equal((await list()).njoftimet[0].lloji, "e_pranuar");
+});
+
+test("5 Një shofer fiktiv pa identitet GitHub nuk merr kërkesa", async () => {
+  user = "12";
+  const response = await POST(new Request("http://localhost/api", {
+    method: "POST", body: JSON.stringify({veprimi:"kerko"})
+  }), {params: Promise.resolve({id:"1"})});
+  assert.equal(response.status, 409);
+  assert.equal((await db.query("SELECT * FROM kerkesat WHERE udhetimi_id='1'")).rows.length, 0);
+  assert.equal((await db.query("SELECT * FROM njoftimet")).rows.length, 0);
 });

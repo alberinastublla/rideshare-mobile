@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type Njoftim = {
@@ -8,9 +9,16 @@ type Njoftim = {
   udhetimi_id: string;
   lloji: string;
   shoferi: string;
+  udhetari: string | null;
   created_at: string;
   read_at: string | null;
 };
+
+function pershkrimi(n: Njoftim) {
+  return n.lloji === "kerkese_e_re"
+    ? `${n.udhetari ?? "Udhëtari"} kërkoi një vend në udhëtimin ${n.udhetimi_id}.`
+    : `${n.shoferi} e pranoi kërkesën.`;
+}
 
 type Detajet = {
   id: string;
@@ -157,6 +165,7 @@ export default function Njoftimet() {
     }
   }
 
+  const hyrja = lista.find(n => n.id === detajet?.id);
   const palexuar = lista.filter(n => !n.read_at).length;
 
   return (
@@ -167,7 +176,7 @@ export default function Njoftimet() {
 
       {toast && (
         <p role="status" className="online">
-          Njoftim i ri: {toast.shoferi} e pranoi kerkesen!
+          Njoftim i ri: {pershkrimi(toast)}
         </p>
       )}
 
@@ -180,7 +189,7 @@ export default function Njoftimet() {
       {gabimi && <p role="alert">{gabimi}</p>}
       {dukeRuajtur && <p>Po ruhet...</p>}
 
-      {detajet ? (
+      {detajet && hyrja ? (
         <div>
           <h3>Detajet e kerkeses K-{detajet.kerkesa_id}</h3>
           <p>Udhetimi {detajet.udhetimi_id}</p>
@@ -188,6 +197,9 @@ export default function Njoftimet() {
           <p>Ora: {detajet.ora}</p>
           <p>Statusi: {detajet.statusi === "e_pranuar" ? "U pranua" : "Ne pritje"}</p>
           <p>Vende te lira: {detajet.vende}</p>
+          {hyrja.lloji === "kerkese_e_re" && (
+            <Link href={`/udhetimi/${encodeURIComponent(detajet.udhetimi_id)}/sinkronizim`}>Shiko kërkesat e udhëtimit</Link>
+          )}
           <p>Njoftimi N-{detajet.id} u shenua si i lexuar.</p>
 
           <button className="action" onClick={() => setDetajet(null)}>
@@ -203,7 +215,7 @@ export default function Njoftimet() {
               <strong>
                 N-{n.id} - {n.read_at ? "I lexuar" : "I palexuar"}
               </strong>
-              <p>{n.shoferi} e pranoi kerkesen.</p>
+              <p>{pershkrimi(n)}</p>
               <p>Kerkesa K-{n.kerkesa_id} - Udhetimi {n.udhetimi_id}</p>
 
               <button

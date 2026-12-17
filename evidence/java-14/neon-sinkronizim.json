@@ -1,0 +1,30 @@
+{
+    "passed":  true,
+    "failure":  null,
+    "requestCreation":  {
+                            "initialStatus":  200,
+                            "duplicateStatus":  409,
+                            "openSeats":  1
+                        },
+    "panel":  {
+                  "ownerSeesRequest":  true,
+                  "otherDriverSeesRequest":  false
+              },
+    "driverNotifications":  {
+                                "before":  4,
+                                "otherDriver":  0,
+                                "after":  2
+                            },
+    "rejected":  [
+                     403,
+                     403,
+                     400
+                 ],
+    "cleanup":  {
+                    "njoftimet":  6,
+                    "kerkesat":  5,
+                    "udhetimet":  2,
+                    "profilet":  5
+                },
+    "cleanupFailure":  null
+}

@@ -155,6 +155,19 @@ function safeError(e) {
     assert.equal((await panel.text()).includes(riders[0].name),j === 0);
   }
   evidence.panel = {ownerSeesRequest:true,otherDriverSeesRequest:false};
+  stage="driver-notifications";
+  const inbox = async j => {
+    const response = await fetch(base+"/api/njoftimet", {
+      headers:{Cookie:cookies[j]},signal:AbortSignal.timeout(40000)
+    });
+    assert.equal(response.status,200);
+    return (await response.json()).njoftimet;
+  };
+  const pendingNotices = await inbox(0);
+  assert.equal(pendingNotices.length,4);
+  assert.ok(pendingNotices.every(n=>n.lloji==="kerkese_e_re" && !n.read_at));
+  assert.equal((await inbox(4)).length,0);
+  evidence.driverNotifications={before:pendingNotices.length,otherDriver:0};
   async function observe(gatePid) {
     const [rows]=await sql.transaction([sql.query(
       "WITH RECURSIVE waiting(pid,ancestor,depth) AS (SELECT a.pid, unnest(pg_blocking_pids(a.pid)), 1 FROM pg_stat_activity a WHERE a.datname=current_database() AND a.wait_event_type='Lock' AND a.query LIKE '%public.prano_kerkesen(k.id,%' UNION ALL SELECT w.pid, unnest(pg_blocking_pids(w.ancestor)), w.depth+1 FROM waiting w WHERE w.depth < 8 AND w.ancestor <> $1::int) SELECT clock_timestamp() AS at, COALESCE(array_agg(DISTINCT pid), ARRAY[]::int[]) AS pids FROM waiting WHERE ancestor=$1::int",
@@ -259,6 +272,10 @@ function safeError(e) {
     assert.equal(refreshed.palexuar,0);
     round.notification = {id:notice.id,requestId:winner.id,unreadBefore:1,unreadAfter:0,otherSessionStatus:403,repeatedAcceptanceStatus:409};
   }
+  const remaining = await inbox(0);
+  assert.equal(remaining.length,2);
+  assert.ok(remaining.every(n=>pendingNotices.some(p=>p.id===n.id)));
+  evidence.driverNotifications.after=remaining.length;
   stage="third-request-at-zero";
   const trip=trips[1];
   const zeroBooking = await fetch(pathFor(trip),{
@@ -292,7 +309,7 @@ function safeError(e) {
   if (committed) {
    try {
     const [n,k,u,...p]=await sql.transaction([
-     sql.query("DELETE FROM public.njoftimet n USING public.kerkesat k, public.udhetimet u WHERE n.kerkesa_id=k.id AND n.marresi_id=k.udhetari_id AND k.udhetimi_id=u.id AND u.id=ANY($1::text[]) AND u.shofer_id=$2 AND k.udhetari_id=ANY($3::text[]) RETURNING n.id",[trips,driver.id,riders.map(r=>r.id)]),
+     sql.query("DELETE FROM public.njoftimet n USING public.kerkesat k, public.udhetimet u WHERE n.kerkesa_id=k.id AND (n.marresi_id=k.udhetari_id OR n.marresi_id=u.shofer_id) AND k.udhetimi_id=u.id AND u.id=ANY($1::text[]) AND u.shofer_id=$2 AND k.udhetari_id=ANY($3::text[]) RETURNING n.id",[trips,driver.id,riders.map(r=>r.id)]),
      sql.query("DELETE FROM public.kerkesat k USING public.udhetimet u WHERE k.udhetimi_id=u.id AND u.id=ANY($1::text[]) AND u.shofer_id=$2 AND k.udhetari_id=ANY($3::text[]) RETURNING k.id",[trips,driver.id,riders.map(r=>r.id)]),
      sql.query("DELETE FROM public.udhetimet WHERE id=ANY($1::text[]) AND shofer_id=$2 AND nisja='TEST Java 12 Faza 6' RETURNING id",[trips,driver.id]),
      ...identities.map(p=>sql.query("DELETE FROM public.profilet WHERE github_id=$1 AND emri=$2 RETURNING github_id",[p.id,p.name]))

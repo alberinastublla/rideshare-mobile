@@ -1,0 +1,5 @@
+Pending request visible in driver panel without manual reload
+Driver received request notification
+Accepted from panel, passenger received confirmation and notification
+Both sessions after reload: accepted, seats=0
+Cleanup notices, requests, trips, profiles: [ 2, 1, 1, 2 ]

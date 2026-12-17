@@ -79,7 +79,7 @@ export async function POST(request: Request, { params }: Context) {
     if (body.veprimi === "kerko" && p.roli === "udhetar") {
       if (!(await krijoKerkese(id, p.id))) {
         return pergjigje({
-          error: "Kerkesa ekziston ose nuk ka vende te lira"
+          error: "Kërkesa ekziston, nuk ka vende të lira ose mungon shoferi aktiv."
         }, 409);
       }
 

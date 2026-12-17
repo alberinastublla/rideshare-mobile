@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RifreskoPanelin from "./RifreskoPanelin";
 import Hyrja from "@/components/Hyrja";
 import { profiliIm } from "@/lib/lejet";
 import { ruajOren } from "./actions";
@@ -96,6 +97,7 @@ export default async function Panel({
 
       {p?.roli === "shofer" && (
         <section>
+          <RifreskoPanelin />
           <h2>Kërkesat në pritje</h2>
           {kerkesat === null && <p role="alert">Kërkesat nuk u ngarkuan. Provo përsëri.</p>}
           {kerkesat?.length === 0 && <p>Nuk ka kërkesa në pritje.</p>}

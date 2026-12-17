@@ -51,9 +51,12 @@ npm run build
 npm start
 ```
 
-`npm test` ekzekuton tri prova integrimi në PGlite në memorie pa .env.
+`npm test` ekzekuton pesë prova integrimi në PGlite në memorie pa .env.
 Ato ngarkojnë skemat reale, simulojnë identitetin e sesionit dhe thërrasin
 POST të Next.js. Kontrollojnë statusin HTTP dhe rilexojnë rreshtat me SQL.
+Dy provat shtesë kontrollojnë njoftimet gjatë rezervimit dhe bllokimin e
+kërkesave për një pronar fiktiv pa identitet GitHub. Për provën me llogari
+reale përdor udhëtim me pronar të identifikuar dhe rol shofer.
 Kontrolli TypeScript kryhet gjatë build-it. Actions i përsërit kontrollet
 në push dhe pull request. Për testin e veçantë të Javës 12 përdor vetëm
 një degë Neon testuese sepse ai shkruan në databazën e konfiguruar.

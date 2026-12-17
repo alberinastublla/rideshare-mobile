@@ -3,15 +3,23 @@ import { sql } from "./db";
 
 export async function krijoKerkese(udhetimiId: string, udhetariId: string): Promise<boolean> {
   const rows = await sql`
-    INSERT INTO public.kerkesat (udhetimi_id, udhetari_id, statusi)
-    SELECT u.id, p.github_id, 'ne_pritje'
-    FROM public.udhetimet u
-    JOIN public.profilet p ON p.github_id = ${udhetariId} AND p.roli = 'udhetar'
-    WHERE u.id = ${udhetimiId}
-      AND u.vende > 0
-      AND u.shofer_id IS NOT NULL
-      AND u.shofer_id <> p.github_id
-    ON CONFLICT (udhetimi_id, udhetari_id) DO NOTHING
+    WITH udhetimi AS (
+      SELECT u.id, u.shofer_id
+      FROM public.udhetimet u
+      JOIN public.profilet s ON s.github_id = u.shofer_id AND s.roli = 'shofer'
+      JOIN public.profilet p ON p.github_id = ${udhetariId} AND p.roli = 'udhetar'
+      WHERE u.id = ${udhetimiId} AND u.vende > 0
+        AND s.github_id ~ '^[0-9]+$' AND s.github_id <> p.github_id
+      FOR UPDATE OF u
+    ), kerkesa AS (
+      INSERT INTO public.kerkesat (udhetimi_id, udhetari_id, statusi)
+      SELECT id, ${udhetariId}, 'ne_pritje' FROM udhetimi
+      ON CONFLICT (udhetimi_id, udhetari_id) DO NOTHING
+      RETURNING id, udhetimi_id
+    )
+    INSERT INTO public.njoftimet (kerkesa_id, marresi_id, lloji)
+    SELECT k.id, u.shofer_id, 'kerkese_e_re'
+    FROM kerkesa k JOIN udhetimi u ON u.id = k.udhetimi_id
     RETURNING id
   `;
   return rows.length === 1;

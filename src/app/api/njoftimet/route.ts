@@ -26,13 +26,19 @@ export async function GET() {
         n.lloji,
         n.created_at,
         n.read_at,
-        s.emri AS shoferi
+        s.emri AS shoferi,
+        CASE WHEN n.lloji = 'kerkese_e_re' THEN a.emri END AS udhetari
       FROM njoftimet n
       JOIN kerkesat k ON k.id = n.kerkesa_id
       JOIN udhetimet u ON u.id = k.udhetimi_id
       LEFT JOIN profilet s ON s.github_id = u.shofer_id
+      LEFT JOIN profilet a ON a.github_id = k.udhetari_id
       WHERE n.marresi_id = ${p.id}
-        AND k.udhetari_id = ${p.id}
+        AND (
+          (n.lloji = 'e_pranuar' AND k.udhetari_id = ${p.id})
+          OR (n.lloji = 'kerkese_e_re' AND u.shofer_id = ${p.id}
+              AND ${p.roli} = 'shofer' AND k.statusi = 'ne_pritje')
+        )
       ORDER BY n.created_at DESC, n.id DESC
     `;
 
@@ -68,7 +74,11 @@ export async function POST(request: Request) {
       WHERE n.id = ${id}::bigint
         AND n.marresi_id = ${p.id}
         AND k.id = n.kerkesa_id
-        AND k.udhetari_id = ${p.id}
+        AND (
+          (n.lloji = 'e_pranuar' AND k.udhetari_id = ${p.id})
+          OR (n.lloji = 'kerkese_e_re' AND u.shofer_id = ${p.id}
+              AND ${p.roli} = 'shofer' AND k.statusi = 'ne_pritje')
+        )
         AND u.id = k.udhetimi_id
       RETURNING
         n.id::text,
