@@ -175,7 +175,7 @@ function safeError(e) {
       });
       const rejected = await Promise.all([tryAccept(1,byRider[0]),tryAccept(4,byRider[0]),tryAccept(0,"gabim")]);
       evidence.rejected = rejected.map(response=>response.status);
-      assert.deepEqual(evidence.rejected,[403,409,400]);
+      assert.deepEqual(evidence.rejected,[403,403,400]);
       assert.deepEqual(await snapshot(trip),before);
     }
     const order=i===0?byRider:[...byRider].reverse();

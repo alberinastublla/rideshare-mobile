@@ -1,0 +1,6 @@
+﻿GitHub API · 2026-12-17
+repos/alberinastublla/rideshare-mobile/deployments
+Production 9789bbfa24a037816c6bff4b9e07ad5d3dd5ffe5
+success 2026-12-10T18:44:54Z
+gh run list --limit 2 --json headSha,status,conclusion,url
+[]

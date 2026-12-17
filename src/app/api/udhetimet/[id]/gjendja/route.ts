@@ -93,6 +93,12 @@ export async function POST(request: Request, { params }: Context) {
         return pergjigje({ error: "ID e pavlefshme" }, 400);
       }
 
+      // SQL e rikontrollon pronësinë gjatë pranimit atomik.
+      const pronari = await sql`
+        SELECT 1 FROM public.udhetimet WHERE id = ${id} AND shofer_id = ${p.id}
+      `;
+      if (!pronari.length) return pergjigje({ error: "Nuk ke leje" }, 403);
+
       const udhetimiId = await pranoKerkesenEPrones(kerkesaId, p.id, id);
       if (udhetimiId === null) {
         return pergjigje({

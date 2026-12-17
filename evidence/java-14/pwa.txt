@@ -1,0 +1,3 @@
+GET gjendja anonymous, GET public [ 401, 200 ]
+Offline cached public trips true
+Online again 200
