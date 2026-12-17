@@ -24,6 +24,14 @@ Kontrolli lokal ishte manual. [Workflow](.github/workflows/kontrolli.yml) automa
 
 [RideShare në Vercel](https://rideshare-mobile-two.vercel.app) u verifikua me SHA `029a3bf6d60ea939634a1b1431e070476b7caaac`. Publikimi i parë përdorte dosjen e vjetër aplikacioni. Pas përzgjedhjes së rrënjës së repository-t, Vercel ndërtoi të njëjtin commit të kontrolluar nga CI. Chrome shfaqi 7 udhëtime në gjerësi 320, 390, 430, 768 dhe 1440 px. Kaluan filtrimi, hapja e detajeve dhe leximi offline. Shih [telefonin e emuluar](evidence/java-14/ride-mobile.png), [desktopin](evidence/java-14/ride-desktop.png) dhe [kontrollet](evidence/java-14/publikimi.txt).
 
+### Testimi fizik në iPhone · GitHub OAuth
+
+Gjatë hyrjes nga iPhone, GitHub shfaqi “The redirect_uri is not associated with this application.” Prova u ndal para kthimit te RideShare. Në Production, si lista e ofruesve të NextAuth ashtu edhe kërkesa e autorizimit dërguan `https://rideshare-mobile-two.vercel.app/api/auth/callback/github`. Në një sesion të ri Chrome arrita deri te formulari i GitHub. Kjo nuk provon përfundimin e hyrjes.
+
+Konfigurimi i ofruesit dhe rruga e autentikimit janë identike në të dyja dosjet. Nuk u gjet dëshmi që ndryshimi i Root Directory shkaktoi gabimin. NextAuth v4 përdorte domenin e kërkesës në Vercel. Për të fiksuar adresën publike, u vendos `NEXTAUTH_URL=https://rideshare-mobile-two.vercel.app` vetëm në Production. Nuk u ndryshuan kredencialet ose kontrollet e hyrjes.
+
+Klienti OAuth është i njëjtë si në zhvillimin lokal. Adresa e regjistruar në GitHub mbetet për t’u verifikuar nga pronarja. Te [OAuth Apps](https://github.com/settings/developers) duhet hapur klienti i RideShare, kontrolluar fusha **Authorization callback URL** dhe ruajtur adresa e plotë e mësipërme me **Update application**. Për zhvillimin lokal rekomandohet klient i veçantë. Ritestimi në Safari privat duhet të nisë nga Paneli im dhe të përfundojë me hapjen e profilit pas kthimit nga GitHub.
+
 Prova në telefon fizik mbetet e hapur. Duhet të hyj me dy llogari prove, të kërkoj si Arta dhe të pranoj si Dritoni. Pas rifreskimit pres pranim dhe 0 vende në të dyja pamjet. Ky rezultat ende nuk është vëzhguar në telefon.
 
 ## Prova 3 — Udhëzimet në README
