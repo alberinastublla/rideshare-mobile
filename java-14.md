@@ -6,7 +6,7 @@ Java 13 trajtoi performancën e listës. Këtë javë shtova prova të përsëri
 
 ## Prova 1 — Testet dhe ndërtimi
 
-Baza ishte `9789bbfa24a037816c6bff4b9e07ad5d3dd5ffe5`. Versioni i testuar dhe i publikuar me ridizajnimin është `029a3bf6d60ea939634a1b1431e070476b7caaac`. Pas `npm ci`, komanda `npm test` ekzekutoi [testet integruese](tests/java-14.test.cjs). Fillimisht kaluan 3/3, `npm run lint` dhe [npm run build](evidence/java-14/build.txt) me TypeScript. Nuk ka skript typecheck më vete.
+Nisa nga Java 13 (`9789bbf`). Versioni i përdorur në provën fizike është [cb619ddb15930f22e638860330d821b242004d31](https://github.com/alberinastublla/rideshare-mobile/commit/cb619ddb15930f22e638860330d821b242004d31). Nga rrënja e projektit ekzekutova `npm ci`, `npm test`, `npm run lint` dhe `npm run build`. Kaluan të pesë [testet integruese](tests/java-14.test.cjs), lint dhe ndërtimi me kontrollin TypeScript. Tabela përmbledh tri rastet e kërkuara.
 
 U7 është Gjilan → AAB me pronar Dritonin, një vend dhe K2 të Artës në pritje. Çdo rast fillon me të dhëna të rivendosura. Testet integruese thërrasin funksionin POST me Request dhe lexojnë Response. Simulohet sesioni GitHub. Profili, pronësia, funksioni PL/pgSQL dhe trigger-i përdorin skemat e projektit në PGlite në memorie. Pas veprimit bëhet SELECT i ri. Nuk janë teste unitare apo prova OAuth përmes rrjetit.
 
@@ -18,11 +18,26 @@ U7 është Gjilan → AAB me pronar Dritonin, një vend dhe K2 të Artës në pr
 
 Përkohësisht në `schema-java12.sql` zëvendësova `SET vende = vende - 1` me `SET vende = vende`. [Testi 1 dështoi](evidence/java-14/gabimi.txt) sepse K2 u pranua por mbeti 1 vend në vend të 0. Riktheva skedarin origjinal dhe [ritestimi kaloi](evidence/java-14/ritestimi.txt).
 
-Kontrolli lokal ishte manual. [Workflow](.github/workflows/kontrolli.yml) automatizon instalimin, testet, lint dhe build me Node 22. Dështimi ndal hapat vijues të CI. Vercel ka proces të veçantë publikimi. [GitHub Actions](https://github.com/alberinastublla/rideshare-mobile/actions/runs/50128028956) përfundoi me sukses për `029a3bf`.
+Kontrolli lokal ishte manual. [Workflow](.github/workflows/kontrolli.yml) automatizon instalimin, testet, lint dhe build me Node 22. Dështimi ndal hapat vijues të CI. Vercel ka proces të veçantë publikimi. [GitHub Actions](https://github.com/alberinastublla/rideshare-mobile/actions/runs/50140107981) përfundoi me sukses për `cb619dd`. Kontrollova që Vercel Production publikoi të njëjtën SHA.
 
 ## Prova 2 — Demonstrimi publik
 
-[RideShare në Vercel](https://rideshare-mobile-two.vercel.app) u verifikua me SHA `029a3bf6d60ea939634a1b1431e070476b7caaac`. Publikimi i parë përdorte dosjen e vjetër aplikacioni. Pas përzgjedhjes së rrënjës së repository-t, Vercel ndërtoi të njëjtin commit të kontrolluar nga CI. Chrome shfaqi 7 udhëtime në gjerësi 320, 390, 430, 768 dhe 1440 px. Kaluan filtrimi, hapja e detajeve dhe leximi offline. Shih [telefonin e emuluar](evidence/java-14/ride-mobile.png), [desktopin](evidence/java-14/ride-desktop.png) dhe [kontrollet](evidence/java-14/publikimi.txt).
+### Prova fizike me dy llogari GitHub · 17 dhjetor 2026
+
+Në [RideShare në Vercel](https://rideshare-mobile-two.vercel.app), në iPhone me Safari dhe dy llogari të ndryshme GitHub, testova [udhëtimin 1](https://rideshare-mobile-two.vercel.app/udhetimi/1/sinkronizim), Prishtinë → AAB, nisja në 08:00. Si udhëtare kërkova një vend. Pas korrigjimit të pronësisë, si shofer pranova **K-76**. Në sesionin e udhëtares mora njoftimin **N-27** për pranimin.
+
+| Kontrolli | Rezultati i provës publike |
+| --- | --- |
+| Para pranimit | K-76 në pritje, 2 vende të lira |
+| Pas pranimit | K-76 `e_pranuar`, **1 vend i lirë** |
+| Njoftimi | N-27 u krijua në 20:39:54 CET për udhëtaren e K-76. U regjistrua vetëm një njoftim pranimi. |
+| Rileximi në 20:42 CET | Neon dhe API-ja publike `/api/udhetimet` (HTTP 200) treguan nga 1 vend të lirë. |
+
+[Dëshmia e rileximit në Neon dhe e krahasimit me API-në publike](evidence/java-14/K76-N27.json) nuk përmban emra ose ID llogarish. Në këtë provë mbeti një vend sepse udhëtimi nisi me dy. Në rastin e automatizuar U7 kishte vetëm një vend, prandaj pas pranimit mbetën zero.
+
+### Publikimi dhe provat paraprake
+
+Versioni i ridizajnuar u publikua fillimisht me SHA `029a3bf`. Publikimi i parë përdorte dosjen e vjetër aplikacioni. Pas përzgjedhjes së rrënjës së repository-t, Vercel ndërtoi të njëjtin commit të kontrolluar nga CI. Chrome shfaqi 7 udhëtime në gjerësi 320, 390, 430, 768 dhe 1440 px. Kaluan filtrimi, hapja e detajeve dhe leximi offline. Shih [telefonin e emuluar](evidence/java-14/ride-mobile.png), [desktopin](evidence/java-14/ride-desktop.png) dhe [kontrollet](evidence/java-14/publikimi.txt).
 
 ### Testimi fizik në iPhone · GitHub OAuth
 
@@ -48,16 +63,14 @@ Kërkesa e re dhe njoftimi për pronarin ruhen në të njëjtin veprim SQL. Serv
 
 Në ritestim kaluan 5/5 teste, përfshirë dy provat e reja për njoftimet dhe pronarin fiktiv. [Testi HTTP me Neon](evidence/java-14/neon-sinkronizim.json) konfirmoi që shoferi tjetër nuk sheh kërkesat ose njoftimet. Në [dy sesione Chrome me emulim iPhone 13](evidence/java-14/flow.txt), me server lokal, identitete testuese dhe Neon, udhëtarja kërkoi vendin e fundit. Kërkesa u shfaq automatikisht në panel dhe shoferi mori njoftim. Pas pranimit nga paneli, udhëtarja mori konfirmimin dhe njoftimin. Pas rifreskimit të dyja pamjet treguan pranim dhe 0 vende. Rreshtat e provës u pastruan.
 
-Prova fizike pas korrigjimit mbetet e hapur. Për kërkesën ekzistuese në udhëtimin 1 pritet kalimi nga 2 vende në 1 pasi pronari ta pranojë.
-
 ## Prova 3 — Udhëzimet në README
 
 Nga rrënja `rideshare-mobile/` përdor `npm ci`, zbato skemat sipas [README](README.md), pastaj `npm run dev`. Në .env.local duhen DATABASE_URL, GITHUB_ID, GITHUB_SECRET, NEXTAUTH_SECRET dhe NEXTAUTH_URL. README përshkruan provën në pamjen e sinkronizimit me dy sesione.
 
 ## Kufizimet dhe hapi i ardhshëm
 
-Mbetet konfirmimi fizik i pranimit pas korrigjimit. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
+Pranimi fizik dhe marrja e njoftimit u konfirmuan. Numri pas pranimit u verifikua në Neon dhe në API. Mbetet të dokumentohet veçmas çfarë shfaqën të dyja pamjet fizike pas rifreskimit. Gjatë ridizajnimit kaloi edhe testi i Javës 12 me rreshta fiktivë unikë në Neon. Skripti konfirmoi pastrimin e tyre. Nuk u ritestuan të gjitha rrjedhat e javëve të kaluara.
 
 ## Përdorimi i AI
 
-Codex ndihmoi me analizën, ndryshimet, testet, ekzekutimin lokal, emulimin dhe dokumentimin. Dëshmitë janë rezultate të ekzekutimeve nga agjenti. Studentja e riprodhoi personalisht gabimin në iPhone dhe konfirmoi hapjen e profilit pas korrigjimit.
+Codex ndihmoi me analizën, ndryshimet, testet, ekzekutimin lokal, emulimin dhe dokumentimin. Personalisht testova hyrjen dhe rezervimin me dy llogari në iPhone, pranova K-76 dhe verifikova marrjen e N-27. Codex kontrolloi lidhjen e kërkesës me njoftimin dhe numrin e vendeve me lexim nga Neon dhe API-ja publike.
