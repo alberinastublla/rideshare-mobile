@@ -24,16 +24,16 @@ Kontrolli lokal ishte manual. [Workflow](.github/workflows/kontrolli.yml) automa
 
 ### Prova fizike me dy llogari GitHub · 17 dhjetor 2026
 
-Në [RideShare në Vercel](https://rideshare-mobile-two.vercel.app), në iPhone me Safari dhe dy llogari të ndryshme GitHub, testova [udhëtimin 1](https://rideshare-mobile-two.vercel.app/udhetimi/1/sinkronizim), Prishtinë → AAB, nisja në 08:00. Si udhëtare kërkova një vend. Pas korrigjimit të pronësisë, si shofer pranova **K-76**. Në sesionin e udhëtares mora njoftimin **N-27** për pranimin.
+Në [RideShare në Vercel](https://rideshare-mobile-two.vercel.app), në iPhone me Safari dhe dy llogari të ndryshme GitHub, testova [udhëtimin 1](https://rideshare-mobile-two.vercel.app/udhetimi/1/sinkronizim), Prishtinë → AAB, nisja në 08:00. Si udhëtare kërkova një vend. Pas korrigjimit të pronësisë, **K-76** u shfaq në panelin e shoferit. Nga llogaria e shoferit e pranova kërkesën. Në sesionin e udhëtares mora njoftimin **N-27** për pranimin.
 
 | Kontrolli | Rezultati i provës publike |
 | --- | --- |
 | Para pranimit | K-76 në pritje, 2 vende të lira |
 | Pas pranimit | K-76 `e_pranuar`, **1 vend i lirë** |
 | Njoftimi | N-27 u krijua në 20:39:54 CET për udhëtaren e K-76. U regjistrua vetëm një njoftim pranimi. |
-| Rileximi në 20:42 CET | Neon dhe API-ja publike `/api/udhetimet` (HTTP 200) treguan nga 1 vend të lirë. |
+| Rileximet në 20:42 dhe 20:46 CET | Neon dhe API-ja publike `/api/udhetimet` (HTTP 200) treguan **1 vend të lirë** në të dyja kontrollet. |
 
-[Dëshmia e rileximit në Neon dhe e krahasimit me API-në publike](evidence/java-14/K76-N27.json) nuk përmban emra ose ID llogarish. Në këtë provë mbeti një vend sepse udhëtimi nisi me dy. Në rastin e automatizuar U7 kishte vetëm një vend, prandaj pas pranimit mbetën zero.
+[Kontrolli i parë](evidence/java-14/K76-N27.json) dhe [rileximi i dytë](evidence/java-14/K76-N27-rilexim.json) konfirmojnë uljen me një vend krahasuar me gjendjen para pranimit (2 → 1). N-27 i përket udhëtares së K-76. Në momentin e rileximit njoftimi figuronte ende si i palexuar. Në rastin e automatizuar U7 kishte vetëm një vend, prandaj pas pranimit mbetën zero.
 
 ### Publikimi dhe provat paraprake
 

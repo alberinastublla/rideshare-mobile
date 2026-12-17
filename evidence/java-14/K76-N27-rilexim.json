@@ -1,0 +1,23 @@
+{
+  "neon": {
+    "udhetimi": "1",
+    "nisja": "Prishtinë",
+    "destinacioni": "AAB",
+    "ora": "08:00",
+    "vende_te_lira": 1,
+    "kerkesa": "76",
+    "statusi": "e_pranuar",
+    "njoftimi_krijuar_me": "2026-12-17T19:39:54.801Z",
+    "njoftimi": "27",
+    "lloji": "e_pranuar",
+    "marresi_eshte_udhetarja": true,
+    "lexuar": false,
+    "njoftime_pranimi": 1,
+    "verifikuar_me": "2026-12-17T19:46:15.319Z"
+  },
+  "api_publike": {
+    "status": 200,
+    "udhetimi": "1",
+    "vende_te_lira": 1
+  }
+}
