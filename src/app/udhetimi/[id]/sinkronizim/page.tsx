@@ -20,7 +20,8 @@ export default async function Sinkronizimi({
   if (!p) {
     return (
       <main>
-        <h1>RideShare - Java 10</h1>
+        <h1>Shoferi dhe kërkesat</h1>
+        <p>Hyr për të parë shoferin dhe gjendjen e udhëtimit.</p>
         {/* OAuth nis me një navigim te API-ja e autentifikimit. */}
         <a className="action" href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/udhetimi/${encodeURIComponent(id)}/sinkronizim`)}`}>
           Hyr me GitHub

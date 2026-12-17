@@ -166,13 +166,13 @@ export default function Njoftimet() {
       </h2>
 
       {toast && (
-        <p role="status" style={{ color: "#6ee7b7" }}>
+        <p role="status" className="online">
           Njoftim i ri: {toast.shoferi} e pranoi kerkesen!
         </p>
       )}
 
       {offline && (
-        <p style={{ color: "#fca5a5" }}>
+        <p role="alert">
           Pa lidhje - pamja e fundit
         </p>
       )}

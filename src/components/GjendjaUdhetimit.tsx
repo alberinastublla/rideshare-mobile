@@ -159,14 +159,14 @@ export default function GjendjaUdhetimit({
   const kerkesaIme = gjendja?.kerkesat[0];
 
   const statusi = (s: string) =>
-    s === "e_pranuar" ? "U pranua" : "Ne pritje";
+    s === "e_pranuar" ? "U pranua" : "Në pritje";
 
   return (
     <main>
       <Link href="/">Kthehu te udhetimet</Link>
 
-      <h1>RideShare</h1>
-<Njoftimet />
+      <h1>Gjendja e udhëtimit</h1>
+      <Njoftimet />
 
       {gjendja && (
         <p>{gjendja.emri} - {gjendja.roli}</p>
@@ -177,9 +177,9 @@ export default function GjendjaUdhetimit({
         <p>Udhetimi {u.id}</p>
         <p>Nisja: {u.ora}</p>
         <p>Vendtakimi: {u.vendtakimi}</p>
-        <p>Shoferi: {gjendja?.shoferi ?? "-"}</p>
+        <p><strong>Shoferi</strong> · {gjendja?.shoferi ?? "—"}</p>
         <h2>Vende te lira: {u.vende}</h2>
-        <p>Statusi: Aktiv</p>
+
       </section>
 
       {duhetHyrje ? (
@@ -188,14 +188,14 @@ export default function GjendjaUdhetimit({
         </p>
       ) : gjendja?.roli === "shofer" ? (
         <section>
-          <h2>Kerkesat e udhetareve</h2>
+          <h2>Kërkesat e udhëtarëve</h2>
 
           {!gjendja.kerkesat.length && <p>Pa kerkesa</p>}
 
           {gjendja.kerkesat.map(k => (
             <section className="trip-card" key={k.id}>
               <h3>Kerkesa e {k.emri}</h3>
-              <strong>{statusi(k.statusi)}</strong>
+              <strong className="badge" data-state={k.statusi}>{statusi(k.statusi)}</strong>
               <br />
 
               <button
@@ -209,16 +209,16 @@ export default function GjendjaUdhetimit({
               >
                 {k.statusi === "e_pranuar"
                   ? "Pranimi u ruajt"
-                  : "Prano kerkesen"}
+                  : "Prano kërkesën"}
               </button>
             </section>
           ))}
         </section>
       ) : gjendja?.roli === "udhetar" ? (
         <section className="trip-card">
-          <h2>Kerkesa ime</h2>
+          <h2>Kërkesa ime</h2>
 
-          <p>
+          <p className="badge" data-state={kerkesaIme?.statusi}>
             {kerkesaIme
               ? statusi(kerkesaIme.statusi)
               : "Pa kerkese"}
@@ -239,7 +239,7 @@ export default function GjendjaUdhetimit({
                 ? "Kerkesa u dergua"
                 : u.vende === 0
                   ? "Nuk ka vende"
-                  : "Kerko nje vend"}
+                  : "Kërko një vend"}
           </button>
         </section>
       ) : null}
@@ -250,17 +250,17 @@ export default function GjendjaUdhetimit({
       {!duhetHyrje && (
         offline ? (
           <>
-            <p style={{ color: "#fca5a5" }}>
+            <p role="alert">
               Po rilidhemi - te dhenat mund te jene te vjetra.
             </p>
             <p>Veprimet qe kerkojne rrjet jane te bllokuara.</p>
           </>
         ) : (
           <>
-            <p style={{ color: "#6ee7b7" }}>
+            <p className="online">
               Gjendja u lexua nga serveri
             </p>
-            <p>Perditesim automatik cdo 5 sekonda</p>
+            <p>Përditësim automatik çdo 5 sekonda</p>
           </>
         )
       )}

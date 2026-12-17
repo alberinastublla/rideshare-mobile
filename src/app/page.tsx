@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import ListaUdhetimeve from "../components/ListaUdhetimeve";
 import { lexoUdhetimet, type Udhetim } from "../lib/udhetimet";
@@ -24,10 +23,11 @@ async function Udhetimet() {
 
 export default function Home() {
   return (
-    <main>
-      <h1>RideShare · Udhëtimet për AAB</h1>
-      <p><Link href="/panel" prefetch={false}>Hyr / Paneli im</Link></p>
-      <p>Burimi: Neon · të dhëna fiktive për ushtrime</p>
+    <main className="home">
+      <section className="hero">
+        <h1>Udhëto drejt AAB-së</h1>
+        <p>Gjej nisjen tënde dhe ndaj rrugën me të tjerët.</p>
+      </section>
       <Suspense fallback={<p role="status">Po ngarkohen udhëtimet…</p>}>
         <Udhetimet />
       </Suspense>
